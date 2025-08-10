@@ -1,4 +1,71 @@
-# DAMN VULNERABLE WEB APPLICATION
+# DVWA Penetration Testing Lab
+
+🔐 **Docker-based DVWA setup optimized for security testing with Burp Suite integration**
+
+![DVWA](https://img.shields.io/badge/DVWA-Penetration%20Testing-red)
+![Docker](https://img.shields.io/badge/Docker-Enabled-blue)
+![Burp Suite](https://img.shields.io/badge/Burp%20Suite-Compatible-orange)
+
+## 🚀 Quick Start
+
+```bash
+# Clone the repository
+git clone https://github.com/Nyamao5/DVWA.git
+cd DVWA
+
+# Start DVWA with session persistence
+docker-compose -f docker-compose-fixed.yml up -d
+
+# Access DVWA
+http://dvwa.local:8081
+```
+
+## ✨ Features
+
+- ✅ **Persistent PHP sessions** that survive container restarts
+- ✅ **Burp Suite proxy compatibility** with custom hostname configuration
+- ✅ **Single-container deployment** to prevent session invalidation
+- ✅ **Low security level default** for immediate testing
+- ✅ **Comprehensive documentation** and troubleshooting guides
+- ✅ **Session persistence fix** for penetration testing workflows
+
+## 🛠️ Perfect For
+
+- Web application security testing
+- Penetration testing practice and training
+- SQL injection and XSS vulnerability testing
+- Security research and education
+- Bug bounty preparation
+- Cybersecurity training labs
+
+## 📋 What's Included
+
+### Custom Configuration Files
+- `docker-compose-fixed.yml` - Improved Docker setup with session persistence
+- `dvwa-session-fix.conf` - PHP session configuration for persistent sessions
+- `compose.yml` - Modified for localhost binding and Burp Suite compatibility
+
+### Documentation
+- `DVWA_Setup_Report.md` - Complete setup and configuration guide
+- `DVWA_Session_Fix_Guide.md` - Detailed session persistence troubleshooting
+
+## 🎯 Vulnerability Testing
+
+### SQL Injection
+```
+URL: http://dvwa.local:8081/vulnerabilities/sqli/
+Payload: 1' UNION SELECT user, password FROM users#
+```
+
+### Cross-Site Scripting (XSS)
+```
+URL: http://dvwa.local:8081/vulnerabilities/xss_r/
+Payload: <script>alert('XSS')</script>
+```
+
+---
+
+# ORIGINAL DVWA DOCUMENTATION
 
 Damn Vulnerable Web Application (DVWA) is a PHP/MariaDB web application that is damn vulnerable. Its main goal is to be an aid for security professionals to test their skills and tools in a legal environment, help web developers better understand the processes of securing web applications and to aid both students & teachers to learn about web application security in a controlled class room environment.
 
