@@ -1,0 +1,55 @@
+volumes:
+  dvwa_db:
+  dvwa_sessions:
+  dvwa_uploads:
+
+networks:
+  dvwa:
+
+services:
+  dvwa:
+    build: .
+    image: ghcr.io/digininja/dvwa:latest
+    pull_policy: always
+    container_name: dvwa-app-single
+    hostname: dvwa-container
+    environment:
+      - DB_SERVER=db
+      - DEFAULT_SECURITY_LEVEL=low
+      - DB_DATABASE=dvwa
+      - DB_USER=dvwa
+      - DB_PASSWORD=p@ssw0rd
+    depends_on:
+      - db
+    volumes:
+      # Persistent session storage
+      - dvwa_sessions:/var/lib/php/sessions
+      # Persistent uploads
+      - dvwa_uploads:/var/www/html/hackable/uploads
+      # Custom PHP configuration for sessions
+      - ./dvwa-session-fix.conf:/usr/local/etc/php/conf.d/dvwa-session-fix.conf
+      # DVWA config file with low security default
+      - ./config/config.inc.php:/var/www/html/config/config.inc.php
+    networks:
+      - dvwa
+    ports:
+      - "127.0.0.1:8081:80"
+    restart: unless-stopped
+    deploy:
+      replicas: 1
+
+  db:
+    image: docker.io/library/mariadb:10
+    container_name: dvwa-db-single
+    environment:
+      - MYSQL_ROOT_PASSWORD=dvwa
+      - MYSQL_DATABASE=dvwa
+      - MYSQL_USER=dvwa
+      - MYSQL_PASSWORD=p@ssw0rd
+    volumes:
+      - dvwa_db:/var/lib/mysql
+    networks:
+      - dvwa
+    restart: unless-stopped
+    deploy:
+      replicas: 1
